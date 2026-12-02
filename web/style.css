@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #1d2733; background: #f4f6f8; }
+header { display: flex; align-items: baseline; gap: 1rem; padding: .6rem 1rem; background: #13293d; color: #e8eef3; }
+header h1 { margin: 0; font-size: 1.1rem; letter-spacing: .04em; }
+#status { font-size: .85rem; opacity: .8; }
+main { display: grid; grid-template-columns: 280px 1fr; height: calc(100vh - 44px); }
+#tree { overflow: auto; border-right: 1px solid #d5dbe1; background: #fff; padding: .5rem 0; }
+#tree details { padding-left: .8rem; }
+#tree summary { cursor: pointer; padding: 1px 0; }
+#tree button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 1px 0 1px 1.6rem; font: inherit; cursor: pointer; }
+#tree button:hover, #tree button.active { background: #e3edf6; }
+#tree .hist { color: #2a6f97; font-size: .75rem; margin-left: .3rem; }
+#trend { display: flex; flex-direction: column; padding: .8rem; gap: .5rem; }
+#controls { display: flex; gap: 1.2rem; align-items: center; }
+#title { font-weight: 600; min-width: 16rem; }
+#chart { flex: 1; width: 100%; background: #fff; border: 1px solid #d5dbe1; }
+#note { font-size: .8rem; color: #5a6878; min-height: 1.2em; }

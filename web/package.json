@@ -1,0 +1,12 @@
+{
+  "name": "tidemark-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Equipment tree and trend chart for Tidemark",
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

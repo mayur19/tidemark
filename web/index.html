@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidemark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tidemark</h1>
+    <div id="status">loading tree…</div>
+  </header>
+  <main>
+    <nav id="tree" aria-label="Equipment tree"></nav>
+    <section id="trend">
+      <div id="controls">
+        <span id="title">Pick a sensor</span>
+        <label>Range
+          <select id="range">
+            <option value="3600">1 hour</option>
+            <option value="86400">1 day</option>
+            <option value="2592000">30 days</option>
+            <option value="31536000">1 year</option>
+            <option value="315619200" selected>10 years</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="reference" checked> reference data</label>
+      </div>
+      <canvas id="chart"></canvas>
+      <div id="note"></div>
+    </section>
+  </main>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
