@@ -1,0 +1,6 @@
+/build/
+/data/
+/web/dist/
+/web/node_modules/
+*.tmb
+.DS_Store
