@@ -1,0 +1,21 @@
+{
+  "machine": "4 cores, 16 GB RAM, local SSD, Linux, no GPU",
+  "rule": "A budget is met only when measured on the full profile (unless marked any) with correct answers. Runs on smaller profiles are reported but marked NOT ELIGIBLE.",
+  "budgets": [
+    {"id": "I01", "name": "Sustained ingest: the full live mix replayed as fast as the store accepts it for 600 s, WAL, compression and rollups on", "metric": "readings_per_s", "direction": "min", "target": 2000000, "profile": "full", "blocked_by": "TM-901"},
+    {"id": "I02", "name": "Ingest acknowledgement latency p99 during I01", "metric": "ms", "direction": "max", "target": 250, "profile": "full", "blocked_by": "TM-905"},
+    {"id": "I03", "name": "Backfill of the ten-year archive (2,000 sensors, about 1.05e10 readings)", "metric": "s", "direction": "max", "target": 2400, "profile": "full", "blocked_by": "TM-910"},
+    {"id": "I04", "name": "Peak resident memory during I01", "metric": "GiB", "direction": "max", "target": 6, "profile": "full", "blocked_by": "TM-907"},
+    {"id": "C01", "name": "Compression ratio on the full live mix at nominal bounds (raw readings / kept points)", "metric": "ratio", "direction": "min", "target": 12, "profile": "full", "blocked_by": "TM-302"},
+    {"id": "C02", "name": "Bytes on disk per raw reading for the archive, including index and rollups, after compaction", "metric": "bytes", "direction": "max", "target": 0.6, "profile": "full", "blocked_by": "TM-401"},
+    {"id": "C03", "name": "Bound violations found by the checker across the compression suite and a full-profile sample", "metric": "count", "direction": "max", "target": 0, "profile": "full", "blocked_by": "TM-302"},
+    {"id": "Q01", "name": "Ten-year trend, one sensor, 1,600 px, warm cache, p50", "metric": "ms", "direction": "max", "target": 25, "profile": "full", "blocked_by": "TM-804"},
+    {"id": "Q02", "name": "Ten-year trend, one sensor, 1,600 px, warm cache, p99", "metric": "ms", "direction": "max", "target": 100, "profile": "full", "blocked_by": "TM-804"},
+    {"id": "Q03", "name": "Ten-year trend, cold (fresh process, page cache dropped)", "metric": "ms", "direction": "max", "target": 500, "profile": "full", "blocked_by": "TM-812"},
+    {"id": "Q04", "name": "Ten sensors overlaid, ten years, 1,600 px, p99", "metric": "ms", "direction": "max", "target": 250, "profile": "full", "blocked_by": "TM-808"},
+    {"id": "Q05", "name": "One-hour raw window of a 20 Hz sensor (about 72,000 readings), p99", "metric": "ms", "direction": "max", "target": 30, "profile": "full", "blocked_by": "TM-802"},
+    {"id": "Q06", "name": "Ten-year trend p99 while I01 ingest is running", "metric": "ms", "direction": "max", "target": 200, "profile": "full", "blocked_by": "TM-915"},
+    {"id": "R01", "name": "Restart after kill -9 during I01 until queries are served; zero acknowledged readings lost", "metric": "s", "direction": "max", "target": 15, "profile": "full", "blocked_by": "TM-205"},
+    {"id": "P01", "name": "Batch codec encode + decode on one core", "metric": "MB_per_s", "direction": "min", "target": 1500, "profile": "any", "blocked_by": ""}
+  ]
+}
