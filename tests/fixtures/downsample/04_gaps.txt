@@ -1,0 +1,15 @@
+# Empty buckets in the middle; edge points found outside the window.
+range 1000 2000 width 5
+p 900 1.5
+p 1100 2.0
+p 1150 2.0
+p 1900 -3.25
+p 1999 -3.0
+p 2500 0
+bucket 0 1000 1200 count 2 bad 0 first 1100 2 last 1150 2 min 1100 2 max 1100 2
+empty 1 1200 1400 bad 0
+empty 2 1400 1600 bad 0
+empty 3 1600 1800 bad 0
+bucket 4 1800 2000 count 2 bad 0 first 1900 -3.25 last 1999 -3 min 1900 -3.25 max 1999 -3
+prev 900 1.5
+next 2500 0

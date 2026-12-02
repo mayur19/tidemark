@@ -1,0 +1,17 @@
+# Four buckets of 25 ns. Ties for min/max go to the earliest point.
+range 0 100 width 4
+p -5 7
+p 10 5
+p 20 3
+p 30 8
+p 40 8
+p 60 1
+p 99 2
+p 100 4
+p 150 9
+bucket 0 0 25 count 2 bad 0 first 10 5 last 20 3 min 20 3 max 10 5
+bucket 1 25 50 count 2 bad 0 first 30 8 last 40 8 min 30 8 max 30 8
+bucket 2 50 75 count 1 bad 0 first 60 1 last 60 1 min 60 1 max 60 1
+bucket 3 75 100 count 1 bad 0 first 99 2 last 99 2 min 99 2 max 99 2
+prev -5 7
+next 100 4
